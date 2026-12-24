@@ -1,6 +1,6 @@
 ---
 import ArrowOut from "../ArrowOut.astro";
-import { platforms, statusMeta, frameworkNote } from "../../data/platforms";
+import { platforms, statusMeta, frameworkNote, agentFrameworks } from "../../data/platforms";
 ---
 
 <section class="relative py-24 md:py-32">
@@ -10,7 +10,7 @@ import { platforms, statusMeta, frameworkNote } from "../../data/platforms";
         适配你的技术栈
       </h2>
       <p class="mt-5 max-w-[54ch] leading-relaxed text-mist-400" data-reveal style="--reveal-delay: 60">
-        一个智能体后端，覆盖所有前端。同一份智能体逻辑，在不同框架与渠道上跑同一套交互。
+        一个 agent 后端，覆盖所有前端。同一份 agent 逻辑，在不同框架与渠道上跑同一套交互。
       </p>
     </div>
 
@@ -75,11 +75,30 @@ import { platforms, statusMeta, frameworkNote } from "../../data/platforms";
       </a>
     </p>
 
+    <p class="mt-6 flex flex-wrap items-baseline gap-x-2 gap-y-1.5 text-sm text-mist-600" data-reveal>
+      <span class="mono-label text-mist-500">Agent 框架</span>
+      {
+        agentFrameworks.map((f, i) => (
+          <span class="flex items-baseline gap-x-2">
+            <a
+              href={f.href}
+              target="_blank"
+              rel="noreferrer noopener"
+              class="text-mist-300 transition-colors hover:text-mist-50"
+            >
+              {f.label}
+            </a>
+            {i < agentFrameworks.length - 1 && <span aria-hidden="true">·</span>}
+          </span>
+        ))
+      }
+    </p>
+
     <figure class="mt-12" data-reveal>
       <div class="overflow-hidden rounded-2xl border border-white/10 bg-ink-850">
         <img
           src="/images/agui-ecosystem.webp"
-          alt="AG-UI 官方文档截图（已裁剪）：你的应用经协议接入 LangGraph、LlamaIndex、Mastra 等智能体框架"
+          alt="AG-UI 官方文档截图（已裁剪）：你的应用经协议接入 LangGraph、LlamaIndex、Mastra 等 agent 框架"
           width={932}
           height={336}
           loading="lazy"

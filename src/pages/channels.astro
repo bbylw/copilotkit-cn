@@ -12,17 +12,17 @@ const adapters = channels.filter((c) => !c.live);
 ---
 
 <Base
-  title="渠道：一个智能体，覆盖所有聊天应用"
-  description="Channels SDK 把已经构建好的智能体直接投放到 Slack、Microsoft Teams、Discord、WhatsApp 与 Telegram。同样的工具、共享状态与人机协同，不需要重写。"
+  title="渠道：一个 agent,覆盖所有聊天应用"
+  description="Channels SDK 把已经构建好的 agent 直接投放到 Slack、Microsoft Teams、Discord 与 WhatsApp。只写一次 Channels JSX，就能渲染原生 Block Kit 与 Adaptive Cards。"
   path="/channels"
 >
   <PageHero
     eyebrow="Channels SDK"
     heading="一次编写，处处运行"
-    lede="Channels SDK 把你已经构建好的智能体直接投放到用户常驻的聊天应用。同样的工具、同样的共享状态、同样的人机协同，不需要重写。"
+    lede="Channels SDK 把你已经构建好的 agent 直接投放到用户常驻的聊天应用：只写一次 Channels JSX，在 Slack 渲染原生 Block Kit，在 Microsoft Teams 渲染 Adaptive Cards。同样的工具、同样的共享状态、同样的人机协同，不需要重写。"
     image={{
       src: "/images/write-once.webp",
-      alt: "官方架构图：你的智能体经 AG-UI 接入 createChannel,一次接入分发到 Slack、Teams、Discord 等各聊天渠道",
+      alt: "官方架构图：你的 agent 经 AG-UI 接入 createChannel,一次接入分发到 Slack、Teams、Discord 等各聊天渠道",
       width: 1600,
       height: 900,
     }}
@@ -96,7 +96,7 @@ const adapters = channels.filter((c) => !c.live);
             适配器已就绪
           </h2>
           <p class="mt-5 max-w-[40ch] leading-relaxed text-mist-400" data-reveal style="--reveal-delay: 60">
-            以下渠道的 SDK 适配器已经可用，托管连接正在推进。接上适配器之后，你的智能体不需要为每个渠道重写一遍。
+            Discord 与 WhatsApp 的 Channels SDK 适配器已经可用，托管连接还在推进。接上适配器之后，你的 agent 不需要为每个渠道重写一遍。
           </p>
         </div>
 

@@ -1,7 +1,7 @@
 ---
 const outcomes = [
   {
-    head: "智能体可以向用户请求输入",
+    head: "agent 可以向用户请求输入",
     note: "流式输出、审批、表单编辑",
   },
   {
@@ -13,14 +13,14 @@ const outcomes = [
     note: "步骤之间保留上下文",
   },
   {
-    head: "一个智能体，部署到多处",
+    head: "一个 agent,部署到多处",
     note: "Web、移动端与聊天平台",
   },
 ];
 
 const nodes = [
   { zh: "界面", en: "SURFACE" },
-  { zh: "智能体", en: "AGENT" },
+  { zh: "Agent", en: "" },
   { zh: "工具", en: "TOOLS" },
   { zh: "共享状态", en: "STATE" },
 ];
@@ -35,12 +35,12 @@ const centers = [130, 375, 620, 865];
         闭环，而不是流水线
       </h2>
       <p class="mt-5 max-w-[52ch] leading-relaxed text-mist-400" data-reveal style="--reveal-delay: 60">
-        CopilotKit 把界面、智能体与工具接进同一个交互回路。每一步的输出都能成为下一步的输入。
+        CopilotKit 把界面、agent 与工具接进同一个交互回路。每一步的输出都能成为下一步的输入。
       </p>
     </div>
 
     <div class="mt-14 hidden lg:block" data-reveal style="--reveal-delay: 100">
-      <svg viewBox="0 72 1000 232" class="h-auto w-full" role="img" data-packets data-loop aria-label="界面、智能体、工具与共享状态组成一个闭环，智能体可以随时向界面请求输入">
+      <svg viewBox="0 72 1000 232" class="h-auto w-full" role="img" data-packets data-loop aria-label="界面、agent、工具与共享状态组成一个闭环，agent 可以随时向界面请求输入">
         <defs>
           <marker id="arrow" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="5.5" markerHeight="5.5" orient="auto-start-reverse">
             <path d="M0 0 L10 5 L0 10 z" fill="currentColor"></path>
@@ -115,17 +115,19 @@ const centers = [130, 375, 620, 865];
                 >
                   {n.zh}
                 </text>
-                <text
-                  x={c}
-                  y="145"
-                  text-anchor="middle"
-                  fill="var(--color-mist-600)"
-                  font-size="10"
-                  letter-spacing="2.4"
-                  font-family="var(--font-mono)"
-                >
-                  {n.en}
-                </text>
+                {n.en && (
+                  <text
+                    x={c}
+                    y="145"
+                    text-anchor="middle"
+                    fill="var(--color-mist-600)"
+                    font-size="10"
+                    letter-spacing="2.4"
+                    font-family="var(--font-mono)"
+                  >
+                    {n.en}
+                  </text>
+                )}
               </g>
             );
           })

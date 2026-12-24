@@ -4,13 +4,13 @@ import { externalLinks } from "../../data/site";
 const ticker = [
   { kind: "工具调用", text: "searchFlights({ from: \"PVG\", to: \"NRT\" })" },
   { kind: "状态写入", text: "agent.setState({ city: \"杭州\" })" },
-  { kind: "等待确认", text: "智能体已暂停，等待你的批准" },
+  { kind: "等待确认", text: "agent 已暂停，等待你的批准" },
 ];
 
-const headline = "一个智能体，连通你所有界面";
+const headline = "把 agent 交到真实用户手里";
 /* Phrase groups keep CJK line breaks out of the middle of words; --i stays
    global so the per-character rise still runs left to right across groups. */
-const phrases = ["一个智能体，", "连通你所有界面"];
+const phrases = ["把 agent 交到", "真实用户手里"];
 let charIndex = 0;
 const groups = phrases.map((phrase) => ({
   phrase,
@@ -63,7 +63,7 @@ const groups = phrases.map((phrase) => ({
         data-reveal
         style="--reveal-delay: 120"
       >
-        CopilotKit 把生成式界面、共享状态与人机协同接入 React、Vue、Angular、React Native、Slack 与 Teams。
+        CopilotKit 把你已经构建好的 agent 接进来，不限框架，在 React、Angular、Vue、React Native、Slack 与 Microsoft Teams 里为它补上聊天、生成式 UI、共享状态与人机协同。
       </p>
 
       <div class="mt-9 flex flex-wrap items-center gap-3" data-reveal style="--reveal-delay: 180">
@@ -90,7 +90,7 @@ const groups = phrases.map((phrase) => ({
             <source media="(prefers-reduced-motion: reduce)" srcset="/images/agent-flow-static.webp" />
             <img
               src="/images/agent-flow.webp"
-              alt="官方交互流程图：用户经界面与运行时，通过 AG-UI 协议连接智能体，共享状态、生成式界面、线程等能力贯穿两侧"
+              alt="官方交互流程图：用户经界面与运行时，通过 AG-UI 协议连接 agent,共享状态、生成式界面、线程等能力贯穿两侧"
               width={1440}
               height={756}
               fetchpriority="high"

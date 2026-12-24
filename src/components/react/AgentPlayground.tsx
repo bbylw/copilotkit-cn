@@ -124,7 +124,7 @@ const SCRIPTS: Record<string, Step[]> = {
       wait: 300,
       entry: {
         kind: "assistant",
-        text: "共享状态让智能体和界面读到同一份数据：智能体写入，界面同步渲染，不需要额外的事件通道。",
+        text: "共享状态让 agent 和界面读到同一份数据：agent 写入，界面同步渲染，不需要额外的事件通道。",
       },
     },
   ],
@@ -258,7 +258,7 @@ export default function AgentPlayground() {
               {
                 id: nextId(),
                 kind: "notice" as const,
-                text: "已打开编辑表单，智能体在这里暂停等待你的输入。",
+                text: "已打开编辑表单，agent 在这里暂停等待你的输入。",
               },
             ]),
       ]);

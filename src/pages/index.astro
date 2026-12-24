@@ -5,6 +5,7 @@ import { site } from "../data/site";
 import Hero from "../components/sections/Hero.astro";
 import BrandStrip from "../components/sections/BrandStrip.astro";
 import WhatIs from "../components/sections/WhatIs.astro";
+import WhatsNew from "../components/sections/WhatsNew.astro";
 import Playground from "../components/sections/Playground.astro";
 import Features from "../components/sections/Features.astro";
 import HowItWorks from "../components/sections/HowItWorks.astro";
@@ -17,13 +18,14 @@ import ClosingCta from "../components/sections/ClosingCta.astro";
 ---
 
 <Base
-  title="CopilotKit：智能体原生应用的横向连接层"
-  description="CopilotKit 把生成式界面、共享状态与人机协同接入 React、Vue、Angular、React Native、Slack 与 Microsoft Teams。一个智能体，连通你所有界面。"
+  title="CopilotKit：把 AI agent 交到真实用户手里的开源技术栈"
+  description="CopilotKit 为你的 agent 补上聊天、生成式 UI、共享状态与人机协同，覆盖 React、Angular、Vue、React Native、Slack 与 Microsoft Teams。上线后再接入 Intelligence。"
   path="/"
 >
   <Hero />
   <BrandStrip />
   <WhatIs />
+  <WhatsNew />
   <Playground />
   <Features />
   <HowItWorks />
@@ -43,7 +45,7 @@ import ClosingCta from "../components/sections/ClosingCta.astro";
         name: "CopilotKit 和 AG-UI 协议是什么关系？",
         acceptedAnswer: {
           "@type": "Answer",
-          text: "CopilotKit 团队同时也是 AG-UI 协议背后的团队。AG-UI 负责智能体与前端之间的线缆协议，CopilotKit 负责各框架与各渠道的界面层。",
+          text: "CopilotKit 团队同时也是 AG-UI 协议背后的团队。AG-UI 负责 agent 与前端之间的线缆协议，CopilotKit 负责各框架与各渠道的界面层。",
         },
       },
       {
@@ -51,7 +53,7 @@ import ClosingCta from "../components/sections/ClosingCta.astro";
         name: "生成式界面有哪几种类型？",
         acceptedAnswer: {
           "@type": "Answer",
-          text: "三种：基于 AG-UI 协议的静态组件注册、基于 A2UI 的声明式界面描述，以及基于 MCP Apps 与 Open JSON 的开放式资源返回。",
+          text: "三种：受控方式基于 AG-UI 工具调用与组件注册，声明式方式基于 A2UI 1.0 规格，开放式方式基于 MCP Apps 与沙箱界面。",
         },
       },
     ],

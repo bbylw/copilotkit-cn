@@ -17,9 +17,9 @@ interface Variant {
 const VARIANTS: readonly Variant[] = [
   {
     id: "static",
-    label: "静态",
+    label: "受控",
     latin: "AG-UI 协议",
-    body: "前端先注册好一组界面组件，智能体只返回组件名与参数。组件集合可控，渲染结果可预测。",
+    body: "前端先注册好一组界面组件，agent 只返回组件名与参数。组件集合可控，渲染结果可预测。",
     tradeoff: "自由度最低，治理成本最低。适合表单、列表这类结构稳定的界面。",
     code: `{
   "type": "component",
@@ -35,7 +35,7 @@ const VARIANTS: readonly Variant[] = [
     id: "declarative",
     label: "声明式",
     latin: "A2UI",
-    body: "智能体返回一棵界面描述，前端按描述组装出组件树。结构由模型决定，组件由你实现。",
+    body: "agent 返回一棵界面描述，前端按描述组装出组件树。结构由模型决定，组件由你实现。",
     tradeoff: "结构可变，组件受限。适合需要模型根据上下文调整布局的场景。",
     code: `{
   "surface": "flight_board",
@@ -50,7 +50,7 @@ const VARIANTS: readonly Variant[] = [
     id: "open",
     label: "开放式",
     latin: "MCP Apps 与 Open JSON",
-    body: "智能体直接返回可渲染的资源，由宿主决定如何呈现。界面能跑多远，取决于返回的内容。",
+    body: "agent 直接返回可渲染的资源，由宿主决定如何呈现。界面能跑多远，取决于返回的内容。",
     tradeoff: "自由度最高，治理要求也最高。适合外部团队产出的界面。",
     code: `{
   "type": "resource",

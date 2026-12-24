@@ -16,27 +16,27 @@ export const channels: readonly Channel[] = [
   {
     badge: "SLACK",
     name: "Slack",
-    body: "智能体作为一等公民的 Slack 应用，线程、工具调用与审批都在频道内完成。",
-    status: "supported",
-    statusLabel: "已支持",
+    body: "agent 作为一等公民的 Slack 应用：Channels JSX 渲染成原生 Block Kit，线程、工具调用与人的审批都在频道内完成。",
+    status: "ga",
+    statusLabel: "托管 Intelligence 上正式可用",
     live: true,
     docs: "https://docs.copilotkit.ai/slack",
   },
   {
     badge: "TEAMS",
     name: "Microsoft Teams",
-    body: "把智能体工作流带进企业级场景，也就是组织本就活跃的地方。",
-    status: "supported",
-    statusLabel: "已支持",
+    body: "同一份 Channels JSX 在 Teams 渲染成 Adaptive Cards，把 agent 工作流带进企业级场景。",
+    status: "ga",
+    statusLabel: "托管 Intelligence 上正式可用",
     live: true,
     docs: "https://docs.copilotkit.ai/teams",
   },
   {
     badge: "DISCORD",
     name: "Discord",
-    body: "同样的工具、同样的共享状态、同样的审批流，不需要重写智能体。",
+    body: "同样的工具、同样的共享状态、同样的审批流，不需要为社区场景重写 agent。",
     status: "adapter",
-    statusLabel: "SDK 适配器可用，托管连接即将推出",
+    statusLabel: "Channels SDK 适配器可用",
     live: false,
   },
   {
@@ -44,15 +44,7 @@ export const channels: readonly Channel[] = [
     name: "WhatsApp",
     body: "直接接入已有会话，面向终端用户的场景不需要再做一个应用壳。",
     status: "adapter",
-    statusLabel: "SDK 适配器可用，托管连接即将推出",
-    live: false,
-  },
-  {
-    badge: "TELEGRAM",
-    name: "Telegram",
-    body: "轻量渠道，适合通知、审批与一对一的任务确认。",
-    status: "adapter",
-    statusLabel: "SDK 适配器可用，托管连接即将推出",
+    statusLabel: "Channels SDK 适配器可用",
     live: false,
   },
 ];
@@ -65,5 +57,5 @@ export const channelRoadmap = [
 
 export const channelPremise = {
   headline: "一次编写，处处运行",
-  body: "Channels SDK 把你已经构建好的智能体直接投放到用户常驻的聊天应用。同样的工具、同样的共享状态、同样的人机协同，不需要重写。",
+  body: "Channels SDK 把你已经构建好的 agent 直接投放到用户常驻的聊天应用：只写一次 Channels JSX，在 Slack 渲染原生 Block Kit，在 Microsoft Teams 渲染 Adaptive Cards。",
 } as const;

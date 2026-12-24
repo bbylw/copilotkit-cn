@@ -1,6 +1,6 @@
 import { externalLinks } from "./site";
 
-export type PlatformStatus = "ga" | "supported" | "adapter" | "roadmap";
+export type PlatformStatus = "ga" | "supported" | "adapter" | "roadmap" | "early";
 
 export interface Platform {
   platform: string;
@@ -34,6 +34,11 @@ export const statusMeta: Record<PlatformStatus, { dot: string; ring: string; tex
     ring: "ring-mist-50/10",
     text: "text-mist-400",
   },
+  early: {
+    dot: "bg-brand-300",
+    ring: "ring-brand-500/25",
+    text: "text-brand-200",
+  },
 };
 
 export const platforms: readonly Platform[] = [
@@ -51,8 +56,8 @@ export const platforms: readonly Platform[] = [
     status: "supported",
     statusLabel: "已支持",
     statusLabelCompact: "已支持",
-    action: "查看源码",
-    href: "https://github.com/CopilotKit/CopilotKit/tree/main/packages/angular",
+    action: "快速开始",
+    href: "https://docs.copilotkit.ai/angular",
     external: true,
   },
   {
@@ -60,8 +65,8 @@ export const platforms: readonly Platform[] = [
     status: "supported",
     statusLabel: "已支持",
     statusLabelCompact: "已支持",
-    action: "查看源码",
-    href: "https://github.com/CopilotKit/CopilotKit/tree/main/packages/vue",
+    action: "快速开始",
+    href: "https://docs.copilotkit.ai/vue",
     external: true,
   },
   {
@@ -75,17 +80,17 @@ export const platforms: readonly Platform[] = [
   },
   {
     platform: "Slack / Microsoft Teams",
-    status: "supported",
-    statusLabel: "已支持",
-    statusLabelCompact: "已支持",
-    action: "渠道文档",
+    status: "ga",
+    statusLabel: "托管 Intelligence 上正式可用",
+    statusLabelCompact: "正式可用",
+    action: "Slack 与 Teams 文档",
     href: "https://docs.copilotkit.ai/slack",
     external: true,
   },
   {
-    platform: "Discord / WhatsApp / Telegram",
+    platform: "Discord / WhatsApp",
     status: "adapter",
-    statusLabel: "渠道 SDK 适配器，托管连接即将推出",
+    statusLabel: "Channels SDK 适配器",
     statusLabelCompact: "适配器",
     action: "渠道文档",
     href: "https://www.copilotkit.ai/channels",
@@ -100,10 +105,36 @@ export const platforms: readonly Platform[] = [
     href: "https://www.copilotkit.ai/channels",
     external: true,
   },
+  {
+    platform: "OpenBot for Business",
+    status: "early",
+    statusLabel: "早期访问",
+    statusLabelCompact: "早期访问",
+    action: "申请早期访问",
+    href: externalLinks.openbotBusiness,
+    external: true,
+  },
 ];
 
 export const frameworkNote = {
-  text: "你的智能体逻辑保持不变。AG-UI 负责线缆协议，CopilotKit 负责各框架与各渠道的界面层。",
+  text: "你的 agent 逻辑保持不变。AG-UI 负责线缆协议，CopilotKit 负责各框架与各渠道的界面层。",
   href: externalLinks.agui,
   linkLabel: "了解 AG-UI 协议",
 };
+
+export const agentFrameworks = [
+  { label: "LangGraph", href: "https://docs.copilotkit.ai/langgraph-python" },
+  { label: "Deep Agents", href: "https://docs.copilotkit.ai/deepagents" },
+  { label: "CrewAI", href: "https://docs.copilotkit.ai/crewai-crews" },
+  { label: "Mastra", href: "https://docs.copilotkit.ai/mastra" },
+  { label: "Google ADK", href: "https://docs.copilotkit.ai/google-adk" },
+  { label: "PydanticAI", href: "https://docs.copilotkit.ai/pydantic-ai" },
+  { label: "Microsoft Agent Framework", href: "https://docs.copilotkit.ai/ms-agent-python" },
+  { label: "AWS Strands", href: "https://docs.copilotkit.ai/strands" },
+  { label: "Claude Agent SDK", href: "https://docs.copilotkit.ai/claude-sdk-python" },
+  { label: "LlamaIndex", href: "https://docs.copilotkit.ai/llamaindex" },
+  { label: "Agno", href: "https://docs.copilotkit.ai/agno" },
+  { label: "AG2", href: "https://docs.copilotkit.ai/ag2" },
+  { label: "A2A", href: "https://docs.copilotkit.ai/a2a" },
+  { label: "Built-in Agent", href: "https://docs.copilotkit.ai/quickstart" },
+] as const;

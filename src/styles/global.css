@@ -1,7 +1,7 @@
 @import "tailwindcss";
 
 /* ============================================================
-   CopilotKit 中文官网 — Design Tokens
+   CopilotKit site — Design Tokens
    Theme lock: single dark theme for the entire site.
    Accent lock: one brand hue (CopilotKit indigo) site-wide.
    Radius rule: surfaces = 2xl (16px), interactive = full pill.

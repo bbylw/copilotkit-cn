@@ -1,0 +1,88 @@
+---
+import ArrowOut from "../ArrowOut.astro";
+import { externalLinks } from "../../data/site";
+
+const updates = [
+  {
+    kicker: "OpenBot for Business",
+    head: "公司自有的 AI 同事",
+    body: "跑在你自己的基础设施上，现已开放早期访问。",
+    href: externalLinks.openbotBusiness,
+    linkLabel: "申请早期访问",
+  },
+  {
+    kicker: "Continual Learning",
+    head: "持续学习",
+    body: "从全栈轨迹里学习：agent 做了什么，以及你的用户做了什么。",
+    href: "https://www.copilotkit.ai/clif",
+    linkLabel: "了解持续学习",
+  },
+  {
+    kicker: "OpenBot",
+    head: "开源的 AI 同事",
+    body: "每个 AI 同事都有自己的电脑，MIT 许可，接入任意 AG-UI agent。",
+    href: externalLinks.openbot,
+    linkLabel: "查看 OpenBot",
+  },
+  {
+    kicker: "AG-UI 1.0 · A2UI 1.0",
+    head: "协议与规格对齐",
+    body: "同时支持 AG-UI 1.0 协议与用于声明式生成式 UI 的 A2UI 1.0 规格。",
+    href: "https://docs.copilotkit.ai/agentic-protocols/ag-ui",
+    linkLabel: "阅读 AG-UI 1.0",
+  },
+  {
+    kicker: "Channels",
+    head: "一次编写，处处运行",
+    body: "只写一次 Channels JSX，在 Slack 渲染原生 Block Kit，在 Teams 渲染 Adaptive Cards。",
+    href: "https://docs.copilotkit.ai/slack",
+    linkLabel: "查看渠道文档",
+  },
+];
+---
+
+<section class="relative border-t border-white/8 py-20 md:py-28">
+  <div class="shell">
+    <div class="mb-10 flex flex-wrap items-baseline justify-between gap-4">
+      <h2 class="text-3xl leading-[1.15] font-medium text-mist-50 md:text-[2.25rem]" data-reveal>
+        最新动态
+      </h2>
+      <a
+        href={externalLinks.whatsNew}
+        target="_blank"
+        rel="noreferrer noopener"
+        class="inline-flex items-center gap-1.5 text-sm text-brand-300 transition-colors hover:text-brand-200"
+        data-reveal
+        style="--reveal-delay: 60"
+      >
+        完整更新日志
+        <ArrowOut />
+      </a>
+    </div>
+
+    <ul class="grid gap-x-10 gap-y-8 border-t border-white/10 pt-8 sm:grid-cols-2 lg:grid-cols-3">
+      {
+        updates.map((u, i) => (
+          <li
+            class="flex flex-col gap-2 border-t border-white/12 pt-5 first:border-t-0 sm:border-t-0 sm:pt-0"
+            data-reveal
+            style={`--reveal-delay: ${i * 60}`}
+          >
+            <span class="mono-label text-brand-300">{u.kicker}</span>
+            <h3 class="text-lg font-medium text-mist-50">{u.head}</h3>
+            <p class="max-w-[38ch] text-sm leading-relaxed text-mist-400">{u.body}</p>
+            <a
+              href={u.href}
+              target="_blank"
+              rel="noreferrer noopener"
+              class="mt-1 inline-flex items-center gap-1.5 text-sm text-mist-300 transition-colors hover:text-mist-50"
+            >
+              {u.linkLabel}
+              <ArrowOut />
+            </a>
+          </li>
+        ))
+      }
+    </ul>
+  </div>
+</section>

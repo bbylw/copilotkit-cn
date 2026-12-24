@@ -12,8 +12,8 @@ const paths = [
   {
     n: "01",
     kicker: "ONBOARD",
-    title: "让编程智能体帮你接入",
-    body: "把命令交给你的编程智能体，它会检查项目结构并引导你完成集成。这一步不需要你手动改配置。",
+    title: "让编程 agent 帮你接入",
+    body: "把命令交给你的编程 agent,它会检查项目结构并引导你完成集成。这一步不需要你手动改配置。",
     code: "npx --yes copilotkit@latest onboard start",
     hint: "在项目根目录运行",
   },
@@ -21,9 +21,9 @@ const paths = [
     n: "02",
     kicker: "SKILLS",
     title: "安装 agent skills",
-    body: "已经在使用 CopilotKit,或者刚完成接入？装上官方技能包，你的编程智能体就能构建功能、排查问题。",
+    body: "已经在使用 CopilotKit,或者刚完成接入？装上官方技能包，你的编程 agent 就能构建功能、排查问题。",
     code: "npx copilotkit@latest skills install",
-    hint: "面向编程智能体的技能包",
+    hint: "面向编程 agent 的技能包",
   },
   {
     n: "03",
@@ -36,29 +36,41 @@ const paths = [
 ];
 
 const installs = [
-  { label: "bun", code: "bun add @copilotkit/react-core @copilotkit/react-ui" },
-  { label: "pnpm", code: "pnpm add @copilotkit/react-core @copilotkit/react-ui" },
-  { label: "npm", code: "npm install @copilotkit/react-core @copilotkit/react-ui" },
-  { label: "yarn", code: "yarn add @copilotkit/react-core @copilotkit/react-ui" },
+  { label: "npm", code: "npm install @copilotkit/react-core @copilotkit/runtime" },
+  { label: "pnpm", code: "pnpm add @copilotkit/react-core @copilotkit/runtime" },
+  { label: "bun", code: "bun add @copilotkit/react-core @copilotkit/runtime" },
+  { label: "yarn", code: "yarn add @copilotkit/react-core @copilotkit/runtime" },
 ];
+
+const providerSnippet = `// app/layout.tsx
+import { CopilotKitProvider } from "@copilotkit/react-core/v2";
+import "@copilotkit/react-core/v2/styles.css";
+
+export default function Layout({ children }: { children: React.ReactNode }) {
+  return (
+    <CopilotKitProvider runtimeUrl="/api/copilotkit">
+      {children}
+    </CopilotKitProvider>
+  );
+}`;
 
 const outcomes = [
   { head: "聊天界面", body: "可定制的对话面板，带流式输出与工具调用展示。" },
-  { head: "生成式界面", body: "智能体在运行时渲染你的组件，而不是返回一段文本。" },
-  { head: "共享状态", body: "智能体与界面读写同一份数据，双向同步。" },
-  { head: "人机协同", body: "智能体在关键步骤暂停，等用户确认或编辑。" },
+  { head: "生成式界面", body: "agent 在运行时渲染你的组件，而不是返回一段文本。" },
+  { head: "共享状态", body: "agent 与界面读写同一份数据，双向同步。" },
+  { head: "人机协同", body: "agent 在关键步骤暂停，等用户确认或编辑。" },
 ];
 ---
 
 <Base
   title="快速开始：三条路径接入 CopilotKit"
-  description="CopilotKit 提供三条接入路径：让编程智能体引导接入、安装 agent skills、新建独立项目，并附 React 与 Next.js 项目的依赖安装命令。"
+  description="CopilotKit 提供三条接入路径：让编程 agent 引导接入、安装 agent skills、新建独立项目，并附 React 与 Next.js 项目的依赖安装命令。"
   path="/quickstart"
 >
   <PageHero
     eyebrow="ONBOARDING"
     heading="三种接入方式，选一条"
-    lede="每条路径都能独立完成一次完整接入。你可以交给编程智能体处理，也可以手动执行命令。"
+    lede="每条路径都能独立完成一次完整接入。你可以交给编程 agent 处理，也可以手动执行命令。"
     note="接入命令在项目根目录运行，不会改动你已有的业务代码。"
     actions={false}
   />
@@ -97,7 +109,7 @@ const outcomes = [
             安装依赖
           </h2>
           <p class="mt-5 max-w-[44ch] leading-relaxed text-mist-400" data-reveal style="--reveal-delay: 60">
-            React 与 Next.js 项目安装核心包。Vue、Angular、React Native 使用各自 packages 目录下的包，接入方式见官方文档。
+            React 与 Next.js 项目安装核心包与运行时，组件从 @copilotkit/react-core/v2 导入。Vue、Angular、React Native 使用各自 packages 目录下的包，接入方式见官方文档。
           </p>
           <p class="mt-6" data-reveal style="--reveal-delay: 120">
             <a
@@ -112,13 +124,14 @@ const outcomes = [
           </p>
         </div>
 
-        <div class="lg:col-span-6 lg:col-start-7" data-reveal style="--reveal-delay: 100">
+        <div class="space-y-4 lg:col-span-6 lg:col-start-7" data-reveal style="--reveal-delay: 100">
           <CodeBlock
             code={installs[0].code}
             lang="bash"
             snippets={installs}
             client:visible
           />
+          <CodeBlock code={providerSnippet} lang="tsx" filename="layout.tsx" client:visible />
         </div>
       </div>
     </div>

@@ -7,58 +7,65 @@ import { externalLinks } from "../data/site";
 const capabilities = [
   {
     n: "01",
-    kicker: "Rich Threads",
-    title: "富线程",
-    body: "对话可跨越刷新、设备与会话留存。消息、生成式界面与实时运行记录都会原样恢复，用户不会因为关掉页面而丢失上下文。",
-    points: ["跨刷新与跨设备恢复", "生成式界面完整重放", "运行记录可追溯"],
+    kicker: "Continual Learning",
+    title: "持续学习",
+    body: "真实使用会变成有据可循的洞察，再变成经过你评审、可以发布的 Skills。每一条学到的行为都能追溯到来源。",
+    points: ["洞察附带原始轨迹证据", "Skills 需人工评审后发布", "无需微调管线"],
   },
   {
     n: "02",
+    kicker: "AG-UI Streams",
+    title: "对话流",
+    body: "对话从用户上次离开的地方继续。消息、生成式 UI 与实时运行记录都会原样恢复，用户不会因为关掉页面而丢失上下文。",
+    points: ["跨刷新与跨设备恢复", "生成式 UI 完整重放", "运行记录可追溯"],
+  },
+  {
+    n: "03",
     kicker: "User Memories",
     title: "用户记忆",
     body: "跨对话持久保存事实与偏好，按语义召回，而不是关键词匹配。用户说过一次的事，不需要反复交代。",
     points: ["语义召回而非关键词匹配", "写入可审查可删除", "按用户隔离"],
   },
   {
-    n: "03",
-    kicker: "Automatic Learning",
-    title: "自动学习",
-    body: "已完成的线程会转化为有据可循的洞察，以及经过评审、可复用的技能，由你自己决定是否发布。不需要微调管线。",
-    points: ["洞察附带原始线程证据", "技能需人工评审后发布", "无需微调管线"],
-  },
-  {
     n: "04",
     kicker: "Product Analytics",
     title: "产品分析",
-    body: "从同一份交互数据里，看清智能体在做什么，用户在哪里真正获得价值。不需要另外埋一套分析逻辑。",
-    points: ["行为与结果同源", "定位用户卡住的步骤", "与线程数据共享口径"],
+    body: "从同一份交互数据里，看清用户要什么、agent 做了什么、价值出现在哪里。不需要另外埋一套分析逻辑。",
+    points: ["行为与结果同源", "定位用户卡住的步骤", "与对话数据共享口径"],
   },
   {
     n: "05",
-    kicker: "Self-hosting",
-    title: "私有化部署",
-    body: "同一套平台，运行在你自己的 Kubernetes 集群、VPC 或数据边界之内。托管平台与私有部署的能力一致。",
+    kicker: "Channels",
+    title: "渠道",
+    body: "为你已经构建好的 agent 提供 Slack 与 Microsoft Teams 基础设施，读写都在频道内完成。",
+    points: ["托管 Slack 与 Teams 连接", "沿用同一份 Channels JSX", "与 agent 逻辑解耦"],
+  },
+  {
+    n: "06",
+    kicker: "Self-hosted",
+    title: "自托管",
+    body: "同一套平台，运行在你自己的 Kubernetes 集群、VPC 或隔离环境里。托管平台与自托管的能力一致。",
     points: ["Kubernetes 与 VPC 内运行", "数据不出你的边界", "与托管版功能一致"],
   },
 ];
 
 const deployment = [
-  { head: "托管平台", body: "由 CopilotKit 运维，开通即可用。适合先把功能跑起来的团队。" },
-  { head: "私有化部署", body: "部署到你自己的基础设施，数据与运行记录都留在你的边界内。" },
+  { head: "托管平台", body: "由 CopilotKit 运维，开通即可用。Developer 套餐免费，适合先把功能跑起来的团队。" },
+  { head: "自托管", body: "部署到你自己的基础设施，数据与运行记录都留在你的边界内。" },
 ];
 ---
 
 <Base
-  title="CopilotKit Intelligence：富线程、记忆与自动学习"
-  description="CopilotKit Intelligence 为智能体补上富线程、生成式界面、用户记忆、产品分析、检视与自动学习，支持私有化部署在你的 Kubernetes 集群或 VPC 内。"
+  title="CopilotKit Intelligence：持续学习、对话流与用户记忆"
+  description="CopilotKit Intelligence 为 agent 补上持续学习、AG-UI Streams、用户记忆、产品分析、Channels 与自托管部署，支持运行在你的 Kubernetes 集群、VPC 或隔离环境里。"
   path="/intelligence"
 >
   <PageHero
     eyebrow="Intelligence"
-    heading="让智能体从真实使用中变好"
-    headingPhrases={["让智能体", "从真实使用中变好"]}
-    lede="Intelligence 为你的智能体补上富线程、生成式界面、用户记忆、产品分析、检视与自动学习。它兼容你现有的应用与框架。"
-    note="既可以使用托管平台，也可以部署到你自己的基础设施里。"
+    heading="让 agent 从真实使用中变好"
+    headingPhrases={["让 agent", "从真实使用中变好"]}
+    lede="大多数 agent 停在发布时的水平上。Intelligence 为它补上持续学习、对话流、用户记忆、产品分析与渠道基础设施。"
+    note="可以托管使用，也可以自托管在你自己的基础设施里。"
   />
 
   <section class="py-20 md:py-28">
