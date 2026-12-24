@@ -1,7 +1,6 @@
 ---
 import Base from "../layouts/Base.astro";
 
-import ArrowOut from "../components/ArrowOut.astro";
 import PageHero from "../components/sections/PageHero.astro";
 import { channels, channelRoadmap } from "../data/channels";
 import { statusMeta } from "../data/platforms";
@@ -75,7 +74,6 @@ const adapters = channels.filter((c) => !c.live);
                         class="inline-flex items-center gap-1.5 text-sm text-brand-300 transition-colors hover:text-brand-200"
                       >
                         接入文档
-                        <ArrowOut />
                       </a>
                     )
                   }

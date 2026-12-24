@@ -1,6 +1,5 @@
 import { useId, useRef, useState } from "react";
 import { AnimatePresence, motion, useReducedMotion } from "motion/react";
-import { ArrowUpRightIcon } from "@phosphor-icons/react";
 
 import CodeBlock from "./CodeBlock";
 
@@ -162,7 +161,6 @@ export default function GenUiTabs() {
                 className="mt-5 inline-flex items-center gap-1.5 text-sm text-brand-300 transition-colors hover:text-brand-200"
               >
                 阅读 {current.latin} 文档
-                <ArrowUpRightIcon size={14} weight="bold" />
               </a>
             </motion.div>
           </AnimatePresence>
